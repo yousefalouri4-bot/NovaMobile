@@ -33,9 +33,6 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
 
-      - name: Validate Gradle wrapper
-        uses: gradle/actions/wrapper-validation@v4
-
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -56,14 +53,11 @@ jobs:
         run: |
           echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
 
-      - name: Make gradlew executable
-        run: chmod +x ./gradlew
-
       - name: Assemble Debug APK
         env:
           GRADLE_OPTS: "-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
         run: |
-          ./gradlew :composeApp:assembleDebug \
+          gradle :composeApp:assembleDebug \
             --stacktrace \
             --build-cache \
             --configuration-cache
